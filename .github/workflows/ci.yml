@@ -1,0 +1,99 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+
+    strategy:
+      matrix:
+        include:
+          - { ruby: '2.2', gemfile: './gemfiles/rails_5.0.gemfile', middleware: 'true' }
+          - { ruby: '2.2', gemfile: './gemfiles/rails_5.0.gemfile', middleware: 'false' }
+          - { ruby: '2.3', gemfile: './gemfiles/rails_5.0.gemfile', middleware: 'true' }
+          - { ruby: '2.3', gemfile: './gemfiles/rails_5.0.gemfile', middleware: 'false' }
+          - { ruby: '2.2', gemfile: './gemfiles/rails_5.1.gemfile', middleware: 'true' }
+          - { ruby: '2.2', gemfile: './gemfiles/rails_5.1.gemfile', middleware: 'false' }
+          - { ruby: '2.3', gemfile: './gemfiles/rails_5.1.gemfile', middleware: 'true' }
+          - { ruby: '2.3', gemfile: './gemfiles/rails_5.1.gemfile', middleware: 'false' }
+          - { ruby: '2.4', gemfile: './gemfiles/rails_5.1.gemfile', middleware: 'true' }
+          - { ruby: '2.4', gemfile: './gemfiles/rails_5.1.gemfile', middleware: 'false' }
+          - { ruby: '2.5', gemfile: './gemfiles/rails_6.0.gemfile', middleware: 'true' }
+          - { ruby: '2.5', gemfile: './gemfiles/rails_6.0.gemfile', middleware: 'false' }
+          - { ruby: '2.6', gemfile: './gemfiles/rails_6.0.gemfile', middleware: 'true' }
+          - { ruby: '2.6', gemfile: './gemfiles/rails_6.0.gemfile', middleware: 'false' }
+          - { ruby: '2.5', gemfile: './gemfiles/rails_6.1.gemfile', middleware: 'true' }
+          - { ruby: '2.5', gemfile: './gemfiles/rails_6.1.gemfile', middleware: 'false' }
+          - { ruby: '2.6', gemfile: './gemfiles/rails_6.1.gemfile', middleware: 'true' }
+          - { ruby: '2.6', gemfile: './gemfiles/rails_6.1.gemfile', middleware: 'false' }
+          - { ruby: '2.7', gemfile: './gemfiles/rails_6.1.gemfile', middleware: 'true' }
+          - { ruby: '2.7', gemfile: './gemfiles/rails_6.1.gemfile', middleware: 'false' }
+          - { ruby: '3.0', gemfile: './gemfiles/rails_6.1.gemfile', middleware: 'true' }
+          - { ruby: '3.0', gemfile: './gemfiles/rails_6.1.gemfile', middleware: 'false' }
+          - { ruby: '2.7', gemfile: './gemfiles/rails_7.0.gemfile', middleware: 'true' }
+          - { ruby: '2.7', gemfile: './gemfiles/rails_7.0.gemfile', middleware: 'false' }
+          - { ruby: '3.0', gemfile: './gemfiles/rails_7.0.gemfile', middleware: 'true' }
+          - { ruby: '3.0', gemfile: './gemfiles/rails_7.0.gemfile', middleware: 'false' }
+          - { ruby: '3.1', gemfile: './gemfiles/rails_7.0.gemfile', middleware: 'true' }
+          - { ruby: '3.1', gemfile: './gemfiles/rails_7.0.gemfile', middleware: 'false' }
+          - { ruby: '2.7', gemfile: './gemfiles/rails_7.1.gemfile', middleware: 'true' }
+          - { ruby: '2.7', gemfile: './gemfiles/rails_7.1.gemfile', middleware: 'false' }
+          - { ruby: '3.0', gemfile: './gemfiles/rails_7.1.gemfile', middleware: 'true' }
+          - { ruby: '3.0', gemfile: './gemfiles/rails_7.1.gemfile', middleware: 'false' }
+          - { ruby: '3.1', gemfile: './gemfiles/rails_7.1.gemfile', middleware: 'true' }
+          - { ruby: '3.1', gemfile: './gemfiles/rails_7.1.gemfile', middleware: 'false' }
+          - { ruby: '3.2', gemfile: './gemfiles/rails_7.1.gemfile', middleware: 'true' }
+          - { ruby: '3.2', gemfile: './gemfiles/rails_7.1.gemfile', middleware: 'false' }
+          - { ruby: '3.3', gemfile: './gemfiles/rails_7.1.gemfile', middleware: 'true' }
+          - { ruby: '3.3', gemfile: './gemfiles/rails_7.1.gemfile', middleware: 'false' }
+          - { ruby: '3.1', gemfile: './gemfiles/rails_7.2.gemfile', middleware: 'true' }
+          - { ruby: '3.1', gemfile: './gemfiles/rails_7.2.gemfile', middleware: 'false' }
+          - { ruby: '3.2', gemfile: './gemfiles/rails_7.2.gemfile', middleware: 'true' }
+          - { ruby: '3.2', gemfile: './gemfiles/rails_7.2.gemfile', middleware: 'false' }
+          - { ruby: '3.3', gemfile: './gemfiles/rails_7.2.gemfile', middleware: 'true' }
+          - { ruby: '3.3', gemfile: './gemfiles/rails_7.2.gemfile', middleware: 'false' }
+          - { ruby: '3.4', gemfile: './gemfiles/rails_7.2.gemfile', middleware: 'true' }
+          - { ruby: '3.4', gemfile: './gemfiles/rails_7.2.gemfile', middleware: 'false' }
+          - { ruby: '3.2', gemfile: './gemfiles/rails_8.0.gemfile', middleware: 'true' }
+          - { ruby: '3.2', gemfile: './gemfiles/rails_8.0.gemfile', middleware: 'false' }
+          - { ruby: '3.3', gemfile: './gemfiles/rails_8.0.gemfile', middleware: 'true' }
+          - { ruby: '3.3', gemfile: './gemfiles/rails_8.0.gemfile', middleware: 'false' }
+          - { ruby: '3.4', gemfile: './gemfiles/rails_8.0.gemfile', middleware: 'true' }
+          - { ruby: '3.4', gemfile: './gemfiles/rails_8.0.gemfile', middleware: 'false' }
+          - { ruby: '4.0', gemfile: './gemfiles/rails_8.0.gemfile', middleware: 'true' }
+          - { ruby: '4.0', gemfile: './gemfiles/rails_8.0.gemfile', middleware: 'false' }
+          - { ruby: '3.2', gemfile: './gemfiles/rails_8.1.gemfile', middleware: 'true' }
+          - { ruby: '3.2', gemfile: './gemfiles/rails_8.1.gemfile', middleware: 'false' }
+          - { ruby: '3.3', gemfile: './gemfiles/rails_8.1.gemfile', middleware: 'true' }
+          - { ruby: '3.3', gemfile: './gemfiles/rails_8.1.gemfile', middleware: 'false' }
+          - { ruby: '3.4', gemfile: './gemfiles/rails_8.1.gemfile', middleware: 'true' }
+          - { ruby: '3.4', gemfile: './gemfiles/rails_8.1.gemfile', middleware: 'false' }
+          - { ruby: '4.0', gemfile: './gemfiles/rails_8.1.gemfile', middleware: 'true' }
+          - { ruby: '4.0', gemfile: './gemfiles/rails_8.1.gemfile', middleware: 'false' }
+    env:
+      BUNDLE_GEMFILE: ${{ matrix.gemfile }}
+      MIDDLEWARE: ${{ matrix.middleware }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler: ${{ matrix.ruby == '2.2' && 'none' || 'default' }}
+          bundler-cache: ${{ matrix.ruby != '2.2' }}
+
+      - name: Install Ruby 2.2 dependencies
+        if: matrix.ruby == '2.2'
+        run: |
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/rubygems-update-2.7.11.gem" https://rubygems.org/downloads/rubygems-update-2.7.11.gem
+          gem install --local "$RUNNER_TEMP/rubygems-update-2.7.11.gem" --no-document
+          update_rubygems --no-document --no-format-executable
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/bundler-1.17.3.gem" https://rubygems.org/downloads/bundler-1.17.3.gem
+          gem install --local "$RUNNER_TEMP/bundler-1.17.3.gem" --no-document --force
+          bundle install --jobs 4
+
+      - name: Run tests
+        run: bundle exec rake
