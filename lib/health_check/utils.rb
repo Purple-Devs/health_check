@@ -19,7 +19,7 @@ module HealthCheck
 
     # process an array containing a list of checks
     def self.process_checks(checks, called_from_middleware = false)
-      errors = ''
+      errors = ''.dup
       checks.each do |check|
         case check
           when 'and', 'site'
